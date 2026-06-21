@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  /* Sunny, bright, editorial base */
+  --color-bg: #fdfbf2;
+  --color-bg-elevated: #fffdf6;
+  --color-bg-overlay: #f6f1df;
+
+  /* Ink */
+  --color-fg: #14130c;
+  --color-fg-muted: #5c584a;
+  --color-fg-subtle: #9a9684;
+
+  /* Borders */
+  --color-border: #e7e1cc;
+  --color-border-strong: #d2cab0;
+
+  /* Yellow lead + warm support colors */
+  --color-accent: #ffc400; /* the star — golden yellow */
+  --color-accent-soft: #fff3c2;
+  --color-accent-2: #ff8a3d; /* warm amber/orange for gradients */
+  --color-accent-3: #ff5d7a; /* coral pop / alert */
+  --color-accent-4: #1fae8b; /* deep teal-green for "match"/success (reads on light) */
+  --color-ink: #14130c;
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #14130c;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Sunny ambient wash — soft yellow/amber light from the top */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 34rem at 18% 6%, color-mix(in oklab, var(--color-accent) 55%, transparent), transparent 60%),
+    radial-gradient(40rem 32rem at 84% 10%, color-mix(in oklab, var(--color-accent-2) 34%, transparent), transparent 60%),
+    radial-gradient(40rem 34rem at 72% 86%, color-mix(in oklab, var(--color-accent-3) 16%, transparent), transparent 62%);
+  filter: blur(28px);
+  opacity: 0.5;
+  animation: aurora 24s ease-in-out infinite alternate;
+}
+
+/* Dotted grid — subtle on light */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+  background-image: radial-gradient(var(--color-border-strong) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(80rem 60rem at 50% 0%, #000 28%, transparent 75%);
+}
+
+/* Cursor-follow glow — warm yellow halo */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background: radial-gradient(
+    22rem 22rem at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--color-accent) 32%, transparent),
+    transparent 68%
+  );
+  transition: background 0.12s ease-out;
+}
+
+/* Gradient text helper — yellow → amber → coral */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-accent-2) 0%,
+    var(--color-accent) 45%,
+    var(--color-accent-2) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s ease infinite;
+  /* italic descenders (j, y, g) clip against the text box — give them room */
+  padding-bottom: 0.12em;
+}
+
+/* Solid yellow highlight behind/under text */
+.ink-on-yellow {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(3%, 2%, 0) rotate(6deg) scale(1.08); }
+  100% { transform: translate3d(-2%, 3%, 0) rotate(-5deg) scale(1.04); }
+}
+
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.05em;
+  margin-left: 0.1ch;
+  vertical-align: text-bottom;
+  background: var(--color-accent-2);
+  animation: blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::before { animation: none; }
+  .text-gradient { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
